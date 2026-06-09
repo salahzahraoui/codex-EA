@@ -44,9 +44,9 @@ $thumb_alt     = get_post_meta( $thumbnail_id, '_wp_attachment_image_alt', true 
 
 // Badge label
 $badge = '';
-if ( $is_on_sale )     $badge = 'تخفيض';
-elseif ( $is_new )     $badge = 'جديد';
-elseif ( $is_featured ) $badge = 'مميز';
+if ( $is_on_sale )     $badge = 'Sale';
+elseif ( $is_new )     $badge = 'New';
+elseif ( $is_featured ) $badge = 'Featured';
 
 // ── Star rating helper ─────────────────────────────────────────────────────
 function luxe_stars( $rating, $max = 5 ) {
@@ -96,11 +96,11 @@ function luxe_stars( $rating, $max = 5 ) {
         <div class="product-card__price"><?php echo wp_kses_post( $product_price ); ?></div>
 
         <?php if ( $rating_count > 0 ) : ?>
-        <div class="product-card__stars" aria-label="التقييم: <?php echo esc_attr( number_format( $rating, 1 ) ); ?> من 5">
+        <div class="product-card__stars" aria-label="Rating: <?php echo esc_attr( number_format( $rating, 1 ) ); ?> out of 5">
           <?php echo luxe_stars( round( $rating ) ); ?>
         </div>
         <?php else : ?>
-        <div class="product-card__stars" aria-label="لا تقييمات بعد">
+        <div class="product-card__stars" aria-label="No reviews yet">
           <?php echo luxe_stars( 0 ); ?>
         </div>
         <?php endif; ?>
@@ -139,30 +139,30 @@ function luxe_stars( $rating, $max = 5 ) {
              data-product_id="<?php echo esc_attr( $product_id ); ?>"
              data-quantity="1"
              data-nonce="<?php echo esc_attr( $cart_nonce ); ?>"
-             aria-label="<?php esc_attr_e( 'إضافة إلى السلة', 'luxe-beauty' ); ?>"
+             aria-label="<?php esc_attr_e( 'Add to Cart', 'luxe-beauty' ); ?>"
              rel="nofollow">
-            <?php esc_html_e( 'أضف إلى السلة', 'luxe-beauty' ); ?>
+            <?php esc_html_e( 'Add to Cart', 'luxe-beauty' ); ?>
           </a>
         <?php elseif ( $product->is_type( 'variable' ) ) : ?>
           <a href="<?php echo esc_url( $product_link ); ?>"
              class="btn-add-cart"
-             aria-label="<?php esc_attr_e( 'اختر خياراتك', 'luxe-beauty' ); ?>">
-            <?php esc_html_e( 'اختر الخيارات', 'luxe-beauty' ); ?>
+             aria-label="<?php esc_attr_e( 'Select options', 'luxe-beauty' ); ?>">
+            <?php esc_html_e( 'Select Options', 'luxe-beauty' ); ?>
           </a>
         <?php elseif ( ! $product->is_in_stock() ) : ?>
           <span class="btn-add-cart" style="opacity:.5;cursor:default;">
-            <?php esc_html_e( 'نفد من المخزون', 'luxe-beauty' ); ?>
+            <?php esc_html_e( 'Out of Stock', 'luxe-beauty' ); ?>
           </span>
         <?php else : ?>
           <a href="<?php echo esc_url( $product_link ); ?>" class="btn-add-cart">
-            <?php esc_html_e( 'عرض المنتج', 'luxe-beauty' ); ?>
+            <?php esc_html_e( 'View Product', 'luxe-beauty' ); ?>
           </a>
         <?php endif; ?>
 
         <a href="<?php echo esc_url( $product_link ); ?>"
            class="btn-quick-view"
-           aria-label="<?php esc_attr_e( 'عرض سريع', 'luxe-beauty' ); ?>">
-          <?php esc_html_e( 'عرض سريع', 'luxe-beauty' ); ?>
+           aria-label="<?php esc_attr_e( 'Quick View', 'luxe-beauty' ); ?>">
+          <?php esc_html_e( 'Quick View', 'luxe-beauty' ); ?>
         </a>
 
       </div><!-- .product-card__back-actions -->

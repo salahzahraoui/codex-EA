@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 
 // ── Gather page meta ──────────────────────────────────────────────────────────
 $current_term        = is_product_category() ? get_queried_object() : null;
-$page_title          = $current_term ? $current_term->name : __( 'متجرنا', 'luxe-beauty' );
+$page_title          = $current_term ? $current_term->name : __( 'Our Shop', 'luxe-beauty' );
 $page_description    = $current_term ? $current_term->description : get_option( 'woocommerce_shop_page_description', '' );
 $banner_image        = $current_term ? get_term_meta( $current_term->term_id, 'thumbnail_id', true ) : '';
 $banner_url          = $banner_image ? wp_get_attachment_image_url( $banner_image, 'full' ) : '';
@@ -665,18 +665,18 @@ body { background: var(--white); color: var(--black-deep); font-family: var(--fo
   <div class="archive-hero__bg" <?php if ( $banner_url ) : ?>style="background-image:url('<?php echo esc_url( $banner_url ); ?>')"<?php endif; ?>></div>
   <div class="archive-hero__overlay"></div>
   <div class="archive-hero__content">
-    <p class="archive-hero__eyebrow">Luxe Beauty – متجر الجمال الفاخر</p>
+    <p class="archive-hero__eyebrow">Luxe Beauty – Luxury Beauty Store</p>
     <h1 class="archive-hero__title">
       <?php if ( $current_term ) : ?>
         <span><?php echo esc_html( $page_title ); ?></span>
       <?php else : ?>
-        متجرنا <span>الفاخر</span>
+        Our <span>Luxury Shop</span>
       <?php endif; ?>
     </h1>
     <?php if ( $page_description ) : ?>
       <p class="archive-hero__desc"><?php echo wp_kses_post( $page_description ); ?></p>
     <?php else : ?>
-      <p class="archive-hero__desc">اكتشفي مجموعتنا الحصرية من منتجات الجمال الفاخرة المختارة بعناية</p>
+      <p class="archive-hero__desc">Discover our exclusive collection of luxury beauty products, curated with exceptional care.</p>
     <?php endif; ?>
     <div class="archive-hero__line"></div>
   </div>
@@ -693,7 +693,7 @@ body { background: var(--white); color: var(--black-deep); font-family: var(--fo
             'wrap_after'  => '</nav>',
             'before'      => '',
             'after'       => '',
-            'home'        => __( 'الرئيسية', 'luxe-beauty' ),
+            'home'        => __( 'Home', 'luxe-beauty' ),
         ) );
     }
     ?>
@@ -712,7 +712,7 @@ body { background: var(--white); color: var(--black-deep); font-family: var(--fo
     <!-- CATEGORIES ─────────────────────────────────────────────────────── -->
     <div class="filter-panel is-open">
       <div class="filter-panel__header" onclick="togglePanel(this)">
-        <span class="filter-panel__title">الأقسام</span>
+        <span class="filter-panel__title">Categories</span>
         <span class="filter-panel__icon">+</span>
       </div>
       <div class="filter-panel__body">
@@ -728,7 +728,7 @@ body { background: var(--white); color: var(--black-deep); font-family: var(--fo
           <li>
             <a href="<?php echo esc_url( get_permalink( wc_get_page_id( 'shop' ) ) ); ?>"
                class="<?php echo ! is_product_category() ? 'active' : ''; ?>">
-              <span>كل المنتجات</span>
+              <span>All Products</span>
               <span class="count"><?php echo esc_html( wp_count_posts( 'product' )->publish ?? 0 ); ?></span>
             </a>
           </li>
@@ -747,11 +747,11 @@ body { background: var(--white); color: var(--black-deep); font-family: var(--fo
         <ul class="filter-cats">
           <?php
           $default_cats = array(
-            'العطور'           => '#',
-            'أحمر الشفاه'     => '#',
-            'العناية بالبشرة' => '#',
-            'المكياج'         => '#',
-            'العناية بالشعر'  => '#',
+            'Fragrances'           => '#',
+            'Lip Colour'     => '#',
+            'Skin Care' => '#',
+            'Makeup'         => '#',
+            'Hair Care'  => '#',
           );
           foreach ( $default_cats as $name => $link ) :
           ?>
@@ -765,7 +765,7 @@ body { background: var(--white); color: var(--black-deep); font-family: var(--fo
     <!-- PRICE RANGE ────────────────────────────────────────────────────── -->
     <div class="filter-panel is-open">
       <div class="filter-panel__header" onclick="togglePanel(this)">
-        <span class="filter-panel__title">نطاق السعر</span>
+        <span class="filter-panel__title">Price Range</span>
         <span class="filter-panel__icon">+</span>
       </div>
       <div class="filter-panel__body">
@@ -775,8 +775,8 @@ body { background: var(--white); color: var(--black-deep); font-family: var(--fo
                  value="<?php echo esc_attr( isset( $_GET['max_price'] ) ? (int) $_GET['max_price'] : 600 ); ?>"
                  oninput="updatePrice(this)">
           <div class="price-range-labels">
-            <span>٠ ر.س</span>
-            <span>حتى <strong id="priceVal"><?php echo isset($_GET['max_price']) ? (int)$_GET['max_price'] : 600; ?></strong> ر.س</span>
+            <span>$0</span>
+            <span>Up to <strong id="priceVal"><?php echo isset($_GET['max_price']) ? (int)$_GET['max_price'] : 600; ?></strong></span>
           </div>
           <input type="hidden" name="min_price" value="0">
           <input type="hidden" name="max_price" id="maxPriceInput"
@@ -789,7 +789,7 @@ body { background: var(--white); color: var(--black-deep); font-family: var(--fo
           <input type="hidden" name="<?php echo esc_attr($key); ?>"
                  value="<?php echo esc_attr( is_array($val) ? implode(',', $val) : $val ); ?>">
           <?php endif; endforeach; ?>
-          <button type="submit" class="filter-apply-btn">تطبيق الفلتر</button>
+          <button type="submit" class="filter-apply-btn">Apply Filter</button>
         </form>
       </div>
     </div>
@@ -797,7 +797,7 @@ body { background: var(--white); color: var(--black-deep); font-family: var(--fo
     <!-- BRAND FILTER ───────────────────────────────────────────────────── -->
     <div class="filter-panel is-open">
       <div class="filter-panel__header" onclick="togglePanel(this)">
-        <span class="filter-panel__title">العلامة التجارية</span>
+        <span class="filter-panel__title">Brand</span>
         <span class="filter-panel__icon">+</span>
       </div>
       <div class="filter-panel__body">
@@ -807,12 +807,12 @@ body { background: var(--white); color: var(--black-deep); font-family: var(--fo
         if ( is_wp_error( $brands ) || empty( $brands ) ) {
             // Fallback: static luxury brand list
             $brands = array(
-                (object)array( 'slug' => 'chanel',   'name' => 'شانيل',   'count' => '' ),
-                (object)array( 'slug' => 'dior',     'name' => 'ديور',    'count' => '' ),
-                (object)array( 'slug' => 'lancome',  'name' => 'لانكوم',  'count' => '' ),
-                (object)array( 'slug' => 'loreal',   'name' => 'لوريال',  'count' => '' ),
-                (object)array( 'slug' => 'mac',      'name' => 'ماك',     'count' => '' ),
-                (object)array( 'slug' => 'fenty',    'name' => 'فينتي',   'count' => '' ),
+                (object)array( 'slug' => 'chanel',   'name' => 'Chanel',   'count' => '' ),
+                (object)array( 'slug' => 'dior',     'name' => 'Dior',    'count' => '' ),
+                (object)array( 'slug' => 'lancome',  'name' => 'Lancôme',  'count' => '' ),
+                (object)array( 'slug' => 'loreal',   'name' => "L'Oréal",  'count' => '' ),
+                (object)array( 'slug' => 'mac',      'name' => 'MAC',     'count' => '' ),
+                (object)array( 'slug' => 'fenty',    'name' => 'Fenty Beauty',   'count' => '' ),
             );
         }
         ?>
@@ -843,16 +843,16 @@ body { background: var(--white); color: var(--black-deep); font-family: var(--fo
 
     <!-- Mobile filter toggle -->
     <button class="mobile-filter-toggle" id="mobileFilterToggle">
-      &#9776; تصفية المنتجات
+      &#9776; Filter Products
     </button>
 
     <!-- Toolbar -->
     <div class="shop-toolbar">
       <span class="shop-count">
-        عرض <strong><?php echo esc_html( $total_products ); ?></strong> منتج
+        Showing <strong><?php echo esc_html( $total_products ); ?></strong> products
       </span>
       <div class="shop-sort">
-        <span>الترتيب حسب:</span>
+        <span>Sort by:</span>
         <?php woocommerce_catalog_ordering(); ?>
       </div>
     </div>
@@ -868,8 +868,8 @@ body { background: var(--white); color: var(--black-deep); font-family: var(--fo
 
       <?php else : ?>
         <div class="no-products">
-          <h3>لا توجد منتجات</h3>
-          <p>لم نتمكن من العثور على منتجات تطابق اختيارك. يرجى تعديل معايير البحث.</p>
+          <h3>No products found</h3>
+          <p>We couldn't find products matching your selection. Please adjust your search criteria.</p>
         </div>
       <?php endif; ?>
 

@@ -681,7 +681,7 @@ body {
 // Breadcrumb
 $breadcrumb_args = array(
     'delimiter' => ' &rsaquo; ',
-    'home'      => __( 'الرئيسية', 'luxe-beauty' ),
+    'home'      => __( 'Home', 'luxe-beauty' ),
 );
 ?>
 <div class="luxe-breadcrumb">
@@ -713,7 +713,7 @@ $breadcrumb_args = array(
            itemprop="image">
       <div class="gallery-zoom-lens" id="zoomLens"></div>
       <?php if ( $is_on_sale ) : ?>
-        <div class="gallery-sale-badge">تخفيض</div>
+        <div class="gallery-sale-badge">Sale</div>
       <?php endif; ?>
     </div>
 
@@ -737,7 +737,7 @@ $breadcrumb_args = array(
            onclick="switchImage(this)"
            role="button"
            tabindex="0"
-           aria-label="<?php printf( esc_attr__( 'صورة %d', 'luxe-beauty' ), $idx + 1 ); ?>">
+           aria-label="<?php printf( esc_attr__( 'Product image %d', 'luxe-beauty' ), $idx + 1 ); ?>">
         <img src="<?php echo esc_url( $tsrc ); ?>" alt="<?php echo esc_attr( $talt ); ?>" loading="lazy">
       </div>
       <?php endforeach; ?>
@@ -775,16 +775,16 @@ $breadcrumb_args = array(
          itemprop="aggregateRating"
          itemscope
          itemtype="https://schema.org/AggregateRating">
-      <div class="stars-row" aria-label="التقييم: <?php echo esc_attr( number_format( $rating, 1 ) ); ?> من 5">
+      <div class="stars-row" aria-label="Rating: <?php echo esc_attr( number_format( $rating, 1 ) ); ?> out of 5">
         <?php echo luxe_stars_single( round( $rating ) ); ?>
         <meta itemprop="ratingValue" content="<?php echo esc_attr( $rating ); ?>">
         <meta itemprop="reviewCount" content="<?php echo esc_attr( $rating_count ); ?>">
       </div>
       <span class="rating-count">
-        (<a href="#tab-reviews"><?php printf( _n( '%d تقييم', '%d تقييم', $rating_count, 'luxe-beauty' ), $rating_count ); ?></a>)
+        (<a href="#tab-reviews"><?php printf( _n( '%d review', '%d reviews', $rating_count, 'luxe-beauty' ), $rating_count ); ?></a>)
       </span>
       <?php if ( $sku ) : ?>
-        <span class="rating-count">| رمز المنتج: <span itemprop="sku"><?php echo esc_html( $sku ); ?></span></span>
+        <span class="rating-count">| SKU: <span itemprop="sku"><?php echo esc_html( $sku ); ?></span></span>
       <?php endif; ?>
     </div>
 
@@ -801,9 +801,9 @@ $breadcrumb_args = array(
     <!-- Stock badge -->
     <div>
       <?php if ( $in_stock ) : ?>
-        <span class="stock-badge in-stock">متوفر في المخزون</span>
+        <span class="stock-badge in-stock">In Stock</span>
       <?php else : ?>
-        <span class="stock-badge out-stock">نفد من المخزون</span>
+        <span class="stock-badge out-stock">Out of Stock</span>
       <?php endif; ?>
     </div>
 
@@ -822,14 +822,14 @@ $breadcrumb_args = array(
 
       <!-- Quantity selector -->
       <div class="quantity-row">
-        <span class="qty-label">الكمية</span>
+        <span class="qty-label">Quantity</span>
         <div class="qty-selector">
-          <button type="button" class="qty-btn" id="qtyMinus" aria-label="تقليل">−</button>
+          <button type="button" class="qty-btn" id="qtyMinus" aria-label="Decrease quantity">−</button>
           <input type="number" class="qty-input" id="qtyInput"
                  name="quantity" value="1" min="1"
                  max="<?php echo esc_attr( $product->get_max_purchase_quantity() ?: 99 ); ?>"
-                 aria-label="الكمية">
-          <button type="button" class="qty-btn" id="qtyPlus" aria-label="زيادة">+</button>
+                 aria-label="Quantity">
+          <button type="button" class="qty-btn" id="qtyPlus" aria-label="Increase quantity">+</button>
         </div>
       </div>
 
@@ -841,22 +841,22 @@ $breadcrumb_args = array(
           <input type="hidden" name="add-to-cart" value="<?php echo esc_attr( $product_id ); ?>">
           <button type="submit" class="btn-add-to-cart-main">
             <span class="cart-icon">🛒</span>
-            <span>أضف إلى السلة</span>
+            <span>Add to Cart</span>
           </button>
         <?php elseif ( $product->is_type( 'variable' ) ) : ?>
           <a href="<?php the_permalink(); ?>#variations" class="btn-add-to-cart-main">
-            <span>اختر الخيارات</span>
+            <span>Select Options</span>
           </a>
         <?php elseif ( ! $in_stock ) : ?>
-          <button class="btn-add-to-cart-main" disabled style="opacity:0.5;cursor:not-allowed">نفد من المخزون</button>
+          <button class="btn-add-to-cart-main" disabled style="opacity:0.5;cursor:not-allowed">Out of Stock</button>
         <?php else : ?>
-          <a href="<?php the_permalink(); ?>" class="btn-add-to-cart-main">عرض المنتج</a>
+          <a href="<?php the_permalink(); ?>" class="btn-add-to-cart-main">View Product</a>
         <?php endif; ?>
 
         <button type="button"
                 class="btn-wishlist"
                 id="wishlistBtn"
-                aria-label="أضف للمفضلة"
+                aria-label="Add to Wishlist"
                 data-product-id="<?php echo esc_attr( $product_id ); ?>">
           ♡
         </button>
@@ -869,25 +869,25 @@ $breadcrumb_args = array(
     <div class="product-meta">
       <?php if ( ! empty( $categories ) && ! is_wp_error( $categories ) ) : ?>
       <div>
-        الأقسام:
+        Categories:
         <?php
         $cat_links = array_map(
             fn( $cat ) => '<a href="' . esc_url( get_term_link( $cat ) ) . '">' . esc_html( $cat->name ) . '</a>',
             $categories
         );
-        echo implode( '، ', $cat_links );
+        echo implode( ', ', $cat_links );
         ?>
       </div>
       <?php endif; ?>
       <?php if ( ! empty( $tags ) && ! is_wp_error( $tags ) ) : ?>
       <div>
-        الوسوم:
+        Tags:
         <?php
         $tag_links = array_map(
             fn( $tag ) => '<a href="' . esc_url( get_term_link( $tag ) ) . '">' . esc_html( $tag->name ) . '</a>',
             $tags
         );
-        echo implode( '، ', $tag_links );
+        echo implode( ', ', $tag_links );
         ?>
       </div>
       <?php endif; ?>
@@ -904,15 +904,15 @@ $breadcrumb_args = array(
   <div class="tabs-nav" role="tablist">
     <button class="tab-btn active" role="tab" aria-selected="true"
             data-tab="tab-description" onclick="switchTab(this)">
-      الوصف
+      Description
     </button>
     <button class="tab-btn" role="tab" aria-selected="false"
             data-tab="tab-ingredients" onclick="switchTab(this)">
-      المكونات
+      Ingredients
     </button>
     <button class="tab-btn" role="tab" aria-selected="false"
             data-tab="tab-reviews" onclick="switchTab(this)">
-      <?php printf( __( 'التقييمات (%d)', 'luxe-beauty' ), $rating_count ); ?>
+      <?php printf( __( 'Reviews (%d)', 'luxe-beauty' ), $rating_count ); ?>
     </button>
   </div>
 
@@ -922,7 +922,7 @@ $breadcrumb_args = array(
       <?php if ( $description ) : ?>
         <?php echo wp_kses_post( $description ); ?>
       <?php else : ?>
-        <p>لا يوجد وصف تفصيلي متاح لهذا المنتج.</p>
+        <p>No detailed description available for this product.</p>
       <?php endif; ?>
     </div>
   </div>
@@ -933,15 +933,15 @@ $breadcrumb_args = array(
       <?php if ( $ingredients ) : ?>
         <?php echo wp_kses_post( nl2br( $ingredients ) ); ?>
       <?php else : ?>
-        <h3>المكونات الرئيسية</h3>
+        <h3>Ingredients Home</h3>
         <ul>
           <?php
           $default_ingredients = array(
-              'زيت أرغان – مرطب وغني بمضادات الأكسدة',
-              'هيالورونيك أسيد – ترطيب عميق للبشرة',
-              'فيتامين E – حماية وتغذية',
-              'خلاصة الورد – تهدئة وتوحيد لون البشرة',
-              'ريتينول – مكافحة علامات التقدم في السن',
+              'Argan Oil – moisturising, rich in antioxidants',
+              'Hyaluronic Acid – deep skin hydration',
+              'Vitamin E – protection and nourishment',
+              'Rose Extract – soothing and skin-tone evening',
+              'Retinol – anti-ageing and skin renewal',
           );
           foreach ( $default_ingredients as $ing ) :
           ?>
@@ -949,7 +949,7 @@ $breadcrumb_args = array(
           <?php endforeach; ?>
         </ul>
         <p style="margin-top:1.5rem;font-size:0.82rem;color:var(--grey-mid)">
-          * قد تختلف المكونات الفعلية بحسب الدُفعة. يُرجى مراجعة ملصق المنتج.
+          * Actual ingredients may vary by batch. Please refer to the product label.
         </p>
       <?php endif; ?>
     </div>
@@ -992,19 +992,19 @@ $breadcrumb_args = array(
       <div class="reviews-list">
         <div class="review-card">
           <div class="review-card__header">
-            <span class="review-card__author">نورة السعيد</span>
-            <span class="review-card__date">١٥ مارس ٢٠٢٥</span>
+            <span class="review-card__author">Sophia Williams</span>
+            <span class="review-card__date">15 March 2025</span>
           </div>
           <div class="review-card__stars"><?php echo luxe_stars_single(5); ?></div>
-          <p class="review-card__text">منتج رائع بكل المقاييس! الرائحة فاخرة والقوام خفيف على البشرة. سأعيد الطلب بالتأكيد.</p>
+          <p class="review-card__text">Absolutely exceptional — the scent is luxurious and the texture feels so light on the skin. Will definitely reorder!</p>
         </div>
         <div class="review-card">
           <div class="review-card__header">
-            <span class="review-card__author">لينا الخالد</span>
-            <span class="review-card__date">٢ فبراير ٢٠٢٥</span>
+            <span class="review-card__author">Amelia Rose</span>
+            <span class="review-card__date">2 February 2025</span>
           </div>
           <div class="review-card__stars"><?php echo luxe_stars_single(4); ?></div>
-          <p class="review-card__text">جودة ممتازة، التغليف أنيق جداً ويصلح هدية. أنصح به بشدة لمن تبحث عن الفخامة.</p>
+          <p class="review-card__text">Exceptional quality, the packaging is beautifully elegant — perfect as a gift. Highly recommend for anyone who appreciates true luxury.</p>
         </div>
       </div>
       <?php endif; ?>
@@ -1012,8 +1012,8 @@ $breadcrumb_args = array(
       <!-- Review form placeholder (WooCommerce will handle the actual form) -->
       <?php if ( comments_open( $product_id ) ) : ?>
         <?php comment_form( array(
-            'title_reply'         => __( 'أضف تقييمك', 'luxe-beauty' ),
-            'label_submit'        => __( 'إرسال التقييم', 'luxe-beauty' ),
+            'title_reply'         => __( 'Leave a Review', 'luxe-beauty' ),
+            'label_submit'        => __( 'Submit Review', 'luxe-beauty' ),
             'comment_notes_after' => '',
         ), $product_id ); ?>
       <?php endif; ?>
@@ -1036,7 +1036,7 @@ if ( ! empty( $related_ids ) ) :
 <section class="related-section">
   <div class="section-header">
     <span class="section-eyebrow">You May Also Like</span>
-    <h2 class="section-title">منتجات قد تعجبك</h2>
+    <h2 class="section-title">You May Also Like</h2>
     <div class="section-divider"></div>
   </div>
 
@@ -1074,10 +1074,10 @@ if ( ! empty( $related_ids ) ) :
              data-product_id="<?php echo esc_attr($rid); ?>"
              data-quantity="1"
              rel="nofollow">
-            أضف إلى السلة
+            Add to Cart
           </a>
           <?php else : ?>
-          <a href="<?php echo esc_url($rlink); ?>" class="rel-card__btn">عرض المنتج</a>
+          <a href="<?php echo esc_url($rlink); ?>" class="rel-card__btn">View Product</a>
           <?php endif; ?>
         </div>
       </div>
@@ -1087,8 +1087,8 @@ if ( ! empty( $related_ids ) ) :
   </div>
 
   <div class="related-nav">
-    <button class="swiper-btn" id="relPrev" aria-label="السابق">&#8250;</button>
-    <button class="swiper-btn" id="relNext" aria-label="التالي">&#8249;</button>
+    <button class="swiper-btn" id="relPrev" aria-label="Previous">&#8250;</button>
+    <button class="swiper-btn" id="relNext" aria-label="Next">&#8249;</button>
   </div>
 </section>
 <?php endif; ?>
@@ -1167,7 +1167,7 @@ if (wishBtn) {
   if (stored.includes(pid)) {
     wishBtn.classList.add('is-wished');
     wishBtn.textContent = '♥';
-    wishBtn.setAttribute('aria-label', 'في المفضلة');
+    wishBtn.setAttribute('aria-label', 'In Wishlist');
   }
 
   wishBtn.addEventListener('click', () => {
@@ -1177,12 +1177,12 @@ if (wishBtn) {
       list.push(pid);
       wishBtn.classList.add('is-wished');
       wishBtn.textContent = '♥';
-      wishBtn.setAttribute('aria-label', 'في المفضلة');
+      wishBtn.setAttribute('aria-label', 'In Wishlist');
     } else {
       list.splice(idx, 1);
       wishBtn.classList.remove('is-wished');
       wishBtn.textContent = '♡';
-      wishBtn.setAttribute('aria-label', 'أضف للمفضلة');
+      wishBtn.setAttribute('aria-label', 'Add to Wishlist');
     }
     localStorage.setItem(key, JSON.stringify(list));
     // Animate
@@ -1224,7 +1224,7 @@ if (document.getElementById('relatedSwiper')) {
       900:  { slidesPerView: 3, spaceBetween: 24 },
       1200: { slidesPerView: 4, spaceBetween: 28 },
     },
-    a11y: { prevSlideMessage: 'المنتج السابق', nextSlideMessage: 'المنتج التالي' },
+    a11y: { prevSlideMessage: 'Previous product', nextSlideMessage: 'Next product' },
   });
 
   document.getElementById('relPrev').addEventListener('click', () => relSwiper.slidePrev());

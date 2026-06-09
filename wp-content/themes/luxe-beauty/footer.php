@@ -1,266 +1,170 @@
-</main><!-- #main-content -->
+<?php defined( 'ABSPATH' ) || exit; ?>
 
-<!-- ========================================
-     NEWSLETTER SECTION
-======================================== -->
+<!-- ================================================
+     NEWSLETTER
+================================================ -->
 <section class="newsletter-section section-pad">
   <div class="container">
     <div class="newsletter-inner">
-      <span class="section-label fade-up">Exclusive Access</span>
-      <h2 class="section-title fade-up delay-1">Join the Luxe Circle</h2>
-      <p class="section-sub fade-up delay-2" style="margin:0 auto 0.5rem;">
+      <span class="section-label">Exclusive Access</span>
+      <h2 class="section-title">Join the Luxe Circle</h2>
+      <div class="divider-gold center"></div>
+      <p style="color:var(--grey-light,#ADADAD);font-size:.9rem;margin-bottom:2rem;max-width:480px;margin-left:auto;margin-right:auto;">
         Be first to discover new arrivals, private sales, and exclusive offers from the world's finest beauty houses.
       </p>
-      <div class="divider-gold center fade-up delay-2"></div>
-      <form class="newsletter-form fade-up delay-3"
-            action="<?php echo esc_url( admin_url('admin-post.php') ); ?>"
-            method="post">
+      <form class="newsletter-form" method="post"
+            action="<?php echo esc_url( admin_url('admin-post.php') ); ?>" novalidate>
+        <?php wp_nonce_field('luxe_newsletter_subscribe','luxe_nl_nonce'); ?>
         <input type="hidden" name="action" value="luxe_newsletter_subscribe">
-        <?php wp_nonce_field( 'luxe_newsletter', 'newsletter_nonce' ); ?>
-        <input type="email"
-               name="email"
-               class="newsletter-input"
-               placeholder="Your email address"
-               required
-               autocomplete="email">
+        <label for="nlEmail" class="sr-only">Your email address</label>
+        <input type="email" id="nlEmail" name="email" class="newsletter-input"
+               placeholder="Your email address…" required autocomplete="email">
         <button type="submit" class="newsletter-submit">Subscribe</button>
       </form>
-      <p style="margin-top:0.75rem;font-size:0.7rem;color:var(--gray-dark);">
-        By subscribing you agree to our Privacy Policy. Unsubscribe at any time.
-      </p>
+      <div style="display:flex;gap:2rem;justify-content:center;margin-top:1.25rem;flex-wrap:wrap;">
+        <?php foreach (['No spam','Exclusive offers','Unsubscribe anytime'] as $perk) : ?>
+          <span style="display:flex;align-items:center;gap:.4rem;font-size:.78rem;color:var(--grey-light,#ADADAD);">
+            <span style="color:var(--gold,#C9A96E);">✓</span> <?php echo esc_html($perk); ?>
+          </span>
+        <?php endforeach; ?>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ========================================
-     SITE FOOTER
-======================================== -->
+<!-- ================================================
+     MAIN FOOTER
+================================================ -->
 <footer class="site-footer" role="contentinfo">
   <div class="container">
     <div class="footer-grid">
 
-      <!-- Column 1: Brand -->
+      <!-- Brand -->
       <div class="footer-col">
-        <div class="navbar-brand" style="margin-bottom:1.25rem;">
+        <a href="<?php echo esc_url( home_url('/') ); ?>" class="navbar-brand" rel="home" style="margin-bottom:1.25rem;display:inline-flex;">
           <span class="brand-main">LUXE BEAUTY</span>
-          <span class="brand-sub">Luxury Cosmetics &amp; Parfums</span>
-        </div>
+        </a>
         <p class="footer-brand-desc">
-          Curated luxury beauty for the discerning connoisseur. We bring together the world's finest fragrances, skincare, and cosmetics — delivered with white-glove service.
+          The house of luxury beauty — curating the world's finest fragrances and skincare from the most prestigious fashion houses.
         </p>
-        <div class="social-links" style="margin-top:1.5rem;">
-          <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-          <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-          <a href="#" class="social-link" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
-          <a href="#" class="social-link" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
-          <a href="#" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-        </div>
+        <nav class="social-links" aria-label="Social Media">
+          <?php foreach ( luxe_get_social_links() as $data ) :
+            if ( $data['url'] && $data['url'] !== '#' ) : ?>
+              <a href="<?php echo esc_url($data['url']); ?>"
+                 class="social-link" target="_blank" rel="noopener noreferrer"
+                 aria-label="<?php echo esc_attr($data['label']); ?>">
+                <?php echo $data['icon']; // phpcs:ignore ?>
+              </a>
+          <?php endif; endforeach; ?>
+        </nav>
       </div>
 
-      <!-- Column 2: Shop -->
+      <!-- Quick Links -->
       <div class="footer-col">
         <h3 class="footer-col-title">Quick Links</h3>
         <ul class="footer-links">
-          <li><a href="<?php echo esc_url( home_url('/') ); ?>" class="footer-link">Home</a></li>
-          <li><a href="<?php echo esc_url( get_permalink( wc_get_page_id( 'shop' ) ) ); ?>" class="footer-link">Shop All</a></li>
-          <li><a href="#" class="footer-link">New Arrivals</a></li>
-          <li><a href="#" class="footer-link">Bestsellers</a></li>
-          <li><a href="#" class="footer-link">Sale &amp; Offers</a></li>
-          <li><a href="#" class="footer-link">Gift Sets</a></li>
-          <li><a href="#" class="footer-link">Loyalty Programme</a></li>
+          <?php
+          $shop_url = luxe_is_woo() ? get_permalink( wc_get_page_id('shop') ) : home_url('/shop/');
+          foreach ([
+            [ home_url('/'),           'Home' ],
+            [ $shop_url,               'Shop All' ],
+            [ $shop_url,               'New Arrivals' ],
+            [ $shop_url,               'Bestsellers' ],
+            [ home_url('/?on_sale=1'), 'Sale & Offers' ],
+            [ home_url('/about/'),     'Our Story' ],
+            [ home_url('/blog/'),      'Beauty Journal' ],
+          ] as [$url, $label]) : ?>
+            <li><a href="<?php echo esc_url($url); ?>" class="footer-link"><?php echo esc_html($label); ?></a></li>
+          <?php endforeach; ?>
         </ul>
       </div>
 
-      <!-- Column 3: Categories -->
+      <!-- Categories -->
       <div class="footer-col">
         <h3 class="footer-col-title">Categories</h3>
         <ul class="footer-links">
-          <li><a href="#" class="footer-link">Eau de Parfum</a></li>
-          <li><a href="#" class="footer-link">Eau de Toilette</a></li>
-          <li><a href="#" class="footer-link">Skin Care</a></li>
-          <li><a href="#" class="footer-link">Lip &amp; Colour</a></li>
-          <li><a href="#" class="footer-link">Eye Makeup</a></li>
-          <li><a href="#" class="footer-link">Body &amp; Bath</a></li>
-          <li><a href="#" class="footer-link">Hair Care</a></li>
+          <?php foreach (['Eau de Parfum','Eau de Toilette','Skin Care','Lip Colour','Eye Makeup','Foundation','Body & Bath','Gift Sets'] as $cat) : ?>
+            <li><a href="<?php echo esc_url($shop_url); ?>" class="footer-link"><?php echo esc_html($cat); ?></a></li>
+          <?php endforeach; ?>
         </ul>
       </div>
 
-      <!-- Column 4: Contact -->
+      <!-- Contact -->
       <div class="footer-col">
         <h3 class="footer-col-title">Customer Care</h3>
-        <div class="footer-contact-item">
-          <span class="footer-contact-icon"><i class="fas fa-map-marker-alt"></i></span>
-          <span class="footer-contact-text">25 Rue du Faubourg Saint-Honoré<br>Paris, 75008, France</span>
-        </div>
-        <div class="footer-contact-item">
-          <span class="footer-contact-icon"><i class="fas fa-phone-alt"></i></span>
-          <span class="footer-contact-text">+33 1 40 12 34 56</span>
-        </div>
-        <div class="footer-contact-item">
-          <span class="footer-contact-icon"><i class="fas fa-envelope"></i></span>
-          <span class="footer-contact-text">care@luxebeauty.com</span>
-        </div>
-        <div class="footer-contact-item">
-          <span class="footer-contact-icon"><i class="fas fa-clock"></i></span>
+        <?php
+        $phone   = get_theme_mod('luxe_phone',   '+33 1 40 00 00 00');
+        $email   = get_theme_mod('luxe_email',   'care@luxebeauty.com');
+        $address = get_theme_mod('luxe_address',  '25 Rue du Faubourg Saint-Honoré, Paris');
+        foreach ([
+          ['phone',    $phone],
+          ['mail',     $email],
+          ['location', $address],
+        ] as [$icon, $val]) : ?>
+          <div class="footer-contact-item">
+            <span class="footer-contact-icon"><?php echo luxe_icon($icon); // phpcs:ignore ?></span>
+            <span class="footer-contact-text"><?php echo esc_html($val); ?></span>
+          </div>
+        <?php endforeach; ?>
+        <div class="footer-contact-item" style="margin-top:.5rem;">
+          <span class="footer-contact-icon" style="font-size:.8rem;">⏱</span>
           <span class="footer-contact-text">Mon – Fri: 9:00 – 18:00 CET<br>Sat: 10:00 – 15:00 CET</span>
         </div>
         <ul class="footer-links" style="margin-top:1.25rem;">
-          <li><a href="#" class="footer-link">Shipping &amp; Delivery</a></li>
-          <li><a href="#" class="footer-link">Returns &amp; Exchanges</a></li>
-          <li><a href="#" class="footer-link">Authenticity Guarantee</a></li>
-          <li><a href="#" class="footer-link">FAQ</a></li>
+          <?php foreach (['Shipping & Delivery','Returns & Exchanges','Authenticity Guarantee','FAQ'] as $lk) : ?>
+            <li><a href="#" class="footer-link"><?php echo esc_html($lk); ?></a></li>
+          <?php endforeach; ?>
         </ul>
       </div>
 
     </div><!-- .footer-grid -->
 
-    <!-- Footer Bottom -->
     <div class="footer-bottom">
       <p class="footer-copy">
-        &copy; <?php echo esc_html( date('Y') ); ?>
-        <strong style="color:var(--gold);">Luxe Beauty</strong>.
-        All rights reserved.
-        <a href="#" class="footer-link" style="display:inline;">Privacy Policy</a> ·
+        &copy; <?php echo date('Y'); ?>
+        <strong style="color:var(--gold,#C9A96E);">Luxe Beauty</strong>.
+        All rights reserved. &nbsp;·&nbsp;
+        <a href="#" class="footer-link" style="display:inline;">Privacy Policy</a> &nbsp;·&nbsp;
         <a href="#" class="footer-link" style="display:inline;">Terms of Service</a>
       </p>
-      <div class="footer-payments">
-        <span class="payment-badge">VISA</span>
-        <span class="payment-badge">MC</span>
-        <span class="payment-badge">AMEX</span>
-        <span class="payment-badge">PAYPAL</span>
-        <span class="payment-badge">APPLE PAY</span>
+      <div class="footer-payments" aria-label="Accepted payment methods">
+        <?php foreach (['VISA','MC','AMEX','PAYPAL','APPLE PAY'] as $p) : ?>
+          <span class="payment-badge"><?php echo esc_html($p); ?></span>
+        <?php endforeach; ?>
       </div>
     </div>
 
-  </div><!-- .container -->
-</footer><!-- .site-footer -->
+  </div>
+</footer>
+
+<style>
+.newsletter-section{background:linear-gradient(135deg,#1A0E00,var(--black,#0D0D0D) 50%,#0A0A14);border-top:1px solid rgba(201,169,110,.12);}
+.newsletter-inner{max-width:600px;margin:0 auto;text-align:center;}
+.newsletter-form{display:flex;border-radius:50px;border:1px solid rgba(201,169,110,.3);overflow:hidden;background:rgba(26,26,26,.6);margin-top:1.5rem;}
+.newsletter-input{flex:1;background:transparent;border:none;padding:14px 22px;color:#fff;font-size:.88rem;outline:none;}
+.newsletter-input::placeholder{color:rgba(255,255,255,.3);}
+.newsletter-submit{background:var(--gold,#C9A96E);color:#0D0D0D;font-weight:700;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;padding:14px 26px;border:none;cursor:pointer;transition:.3s;}
+.newsletter-submit:hover{background:var(--gold-light,#E2C99A);}
+.site-footer{background:var(--black-soft,#1A1A1A);border-top:1px solid rgba(201,169,110,.1);padding-top:80px;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:3rem;padding-bottom:60px;border-bottom:1px solid rgba(255,255,255,.06);}
+.footer-brand-desc{color:var(--grey-light,#ADADAD);font-size:.87rem;line-height:1.8;margin:1.25rem 0;max-width:280px;}
+.footer-contact-item{display:flex;align-items:flex-start;gap:.65rem;margin-bottom:.65rem;}
+.footer-contact-icon{color:var(--gold,#C9A96E);flex-shrink:0;margin-top:2px;}
+.footer-contact-icon svg{width:15px;height:15px;}
+.footer-contact-text{font-size:.83rem;color:var(--grey-light,#ADADAD);line-height:1.6;}
+.footer-col-title{font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold,#C9A96E);margin-bottom:1.4rem;}
+.footer-links{display:flex;flex-direction:column;gap:.7rem;}
+.footer-link{font-size:.83rem;color:var(--grey-light,#ADADAD);transition:color .25s,padding .25s;}
+.footer-link:hover{color:var(--gold,#C9A96E);padding-left:4px;}
+.footer-bottom{padding:1.5rem 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+.footer-copy{font-size:.76rem;color:var(--grey,#6B6B6B);}
+.footer-payments{display:flex;gap:.5rem;flex-wrap:wrap;}
+.payment-badge{padding:3px 9px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:3px;font-size:.62rem;font-weight:700;color:var(--grey,#6B6B6B);}
+@media(max-width:1024px){.footer-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:640px){.footer-grid{grid-template-columns:1fr;}.newsletter-form{flex-direction:column;border-radius:12px;}.newsletter-submit{border-radius:0;}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;}
+</style>
 
 <?php wp_footer(); ?>
-
-<!-- ========================================
-     INLINE SCRIPTS: UI Interactions
-======================================== -->
-<script>
-(function() {
-  'use strict';
-
-  /* ---------- Announcement bar height for sticky header offset ---------- */
-  function setHeaderTop() {
-    const bar    = document.getElementById('announcementBar');
-    const header = document.getElementById('siteHeader');
-    if (!bar || !header) return;
-    header.style.top = bar.offsetHeight + 'px';
-  }
-  setHeaderTop();
-  window.addEventListener('resize', setHeaderTop);
-
-  /* ---------- Sticky header on scroll ---------- */
-  const header = document.getElementById('siteHeader');
-  window.addEventListener('scroll', function() {
-    header.classList.toggle('scrolled', window.scrollY > 80);
-    document.getElementById('backToTop').classList.toggle('visible', window.scrollY > 400);
-  }, { passive: true });
-
-  /* ---------- Back to top ---------- */
-  document.getElementById('backToTop')?.addEventListener('click', function() {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-
-  /* ---------- Mobile menu ---------- */
-  const hamburger    = document.getElementById('hamburgerBtn');
-  const mobileMenu   = document.getElementById('mobileMenu');
-  const mobileOverlay = document.getElementById('mobileOverlay');
-
-  function toggleMobile(open) {
-    hamburger.classList.toggle('active', open);
-    mobileMenu.classList.toggle('active', open);
-    mobileOverlay.classList.toggle('active', open);
-    hamburger.setAttribute('aria-expanded', open.toString());
-    document.body.style.overflow = open ? 'hidden' : '';
-  }
-
-  hamburger?.addEventListener('click', () => toggleMobile(!mobileMenu.classList.contains('active')));
-  mobileOverlay?.addEventListener('click', () => toggleMobile(false));
-
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') {
-      toggleMobile(false);
-      closeSearch();
-    }
-  });
-
-  /* ---------- Search overlay ---------- */
-  const searchOverlay = document.getElementById('searchOverlay');
-  const searchToggle  = document.getElementById('searchToggle');
-  const searchClose   = document.getElementById('searchClose');
-
-  function openSearch() {
-    searchOverlay.classList.add('active');
-    searchOverlay.querySelector('input')?.focus();
-    document.body.style.overflow = 'hidden';
-  }
-  function closeSearch() {
-    searchOverlay.classList.remove('active');
-    document.body.style.overflow = '';
-  }
-
-  searchToggle?.addEventListener('click', openSearch);
-  searchClose?.addEventListener('click', closeSearch);
-  searchOverlay?.addEventListener('click', function(e) {
-    if (e.target === searchOverlay) closeSearch();
-  });
-
-  /* ---------- Scroll animations (Intersection Observer) ---------- */
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(function(entries) {
-      entries.forEach(function(entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll('.fade-up, .fade-left, .fade-right').forEach(function(el) {
-      observer.observe(el);
-    });
-  } else {
-    // Fallback: show all
-    document.querySelectorAll('.fade-up, .fade-left, .fade-right').forEach(function(el) {
-      el.classList.add('visible');
-    });
-  }
-
-  /* ---------- Product tabs ---------- */
-  document.querySelectorAll('.product-tab-btn').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      const tabId = this.dataset.tab;
-      document.querySelectorAll('.product-tab-btn').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.product-tab-content').forEach(c => c.classList.remove('active'));
-      this.classList.add('active');
-      document.getElementById(tabId)?.classList.add('active');
-    });
-  });
-
-  /* ---------- WooCommerce cart count update ---------- */
-  document.body.addEventListener('wc_fragments_refreshed', function() {
-    if (typeof wc_cart_fragments_params !== 'undefined') {
-      fetch(luxeData.ajaxUrl + '?action=luxe_cart_count&nonce=' + luxeData.nonce)
-        .then(r => r.json())
-        .then(function(data) {
-          if (data.success) {
-            const countEl = document.querySelector('.cart-count');
-            if (countEl) {
-              countEl.textContent = data.data.count;
-              countEl.style.display = data.data.count > 0 ? 'flex' : 'none';
-            }
-          }
-        });
-    }
-  });
-
-})();
-</script>
-
 </body>
 </html>
